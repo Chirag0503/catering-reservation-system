@@ -1,0 +1,27 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore.js"></script>
+  <script src="js/firebase.js"></script>
+</head>
+<body>
+  <h2>User Dashboard</h2>
+  <div id="product-list"></div>
+
+  <script>
+    db.collection('products').get().then(snapshot => {
+      let html = '';
+      snapshot.forEach(doc => {
+        const product = doc.data();
+        html += `<div><h3>${product.name}</h3><p>${product.description}</p><p>Price: ₹${product.price}</p></div>`;
+      });
+      document.getElementById('product-list').innerHTML = html;
+    });
+  </script>
+</body>
+</html>
